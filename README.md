@@ -1,32 +1,66 @@
 # Python Backend Lab
 
-A production-minded Python backend learning and portfolio project, focused on APIs, persistence, authentication, testing, and operational readiness.
+A production-minded FastAPI backend starter focused on API design, persistence, validation, automated tests, and containerized local development.
 
 ## Stack
 
 - Python 3.11+
 - FastAPI and Pydantic
-- SQLAlchemy 2.x and PostgreSQL
-- Alembic migrations
-- Pytest
-- Docker and GitHub Actions
+- SQLAlchemy 2.x
+- PostgreSQL in Docker Compose; SQLite is the local default
+- Pytest and Ruff
+- Docker
 
-## Roadmap
+## Implemented
 
-- [x] Define architecture and quality gates
-- [ ] Build a versioned REST API
-- [ ] Add persistence and migrations
-- [ ] Add authentication and authorization
-- [ ] Add integration tests with PostgreSQL
-- [ ] Add Docker Compose and CI
+- [x] Versioned task CRUD API
+- [x] SQLAlchemy persistence with configurable DATABASE_URL
+- [x] Request/response validation and consistent 404 handling
+- [x] Isolated API tests using in-memory SQLite
+- [x] Dockerfile and PostgreSQL Compose environment
+- [x] GitHub Actions lint and test workflow
+- [ ] Alembic migrations
+- [ ] Authentication and authorization
+- [ ] PostgreSQL-backed integration tests
 
-## Architecture
+## Run locally
 
-Use a modular structure with clear boundaries between API routes, application services, domain rules, and infrastructure. Keep business logic out of HTTP handlers and isolate persistence behind repositories.
+```bash
+python -m pip install -e ".[dev]"
+uvicorn app.main:app --reload
+```
 
-## Local development
+The API is available at http://localhost:8000 and interactive docs at http://localhost:8000/docs.
 
-Python 3.11+ is recommended. Setup instructions will be added alongside the runnable application scaffold.
+## Run with PostgreSQL
+
+```bash
+docker compose up --build
+```
+
+The Compose API uses PostgreSQL through DATABASE_URL. For local development without Docker, SQLite is used by default.
+
+## Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | /health | Liveness check |
+| POST | /api/v1/tasks | Create task |
+| GET | /api/v1/tasks | List tasks |
+| GET | /api/v1/tasks/{id} | Get task |
+| PATCH | /api/v1/tasks/{id} | Update task |
+| DELETE | /api/v1/tasks/{id} | Delete task |
+
+## Quality checks
+
+```bash
+ruff check .
+pytest
+```
+
+## Production note
+
+The current starter uses SQLAlchemy metadata creation for the demo. Add and run versioned Alembic migrations before deploying schema changes to production.
 
 ## License
 
